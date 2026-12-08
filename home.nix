@@ -1,0 +1,138 @@
+{ config, pkgs, inputs, ... }:
+
+{
+  imports = [
+  inputs.noctalia.homeModules.default
+  
+  ];
+  
+  home.username = "dedaus"; 
+  home.homeDirectory = "/home/dedaus";
+  home.stateVersion = "26.05"; 
+
+  programs.home-manager.enable = true;
+
+  home.packages = with pkgs; [
+  	fastfetch
+  	btop
+	cava
+	lsd
+	fd
+	wget
+	nano
+	nvme-cli
+	cbonsai 
+	cbonsai 
+	corefonts
+	vista-fonts
+	google-fonts
+	noto-fonts 
+	noto-fonts-cjk-sans
+	speedcrunch
+	liberation_ttf 
+	dejavu_fonts
+	telegram-desktop
+	obsidian
+	vesktop
+	onlyoffice-desktopeditors
+	nautilus
+	dialect
+	grim 
+	slurp
+	wl-clipboard
+	nwg-look
+	papirus-icon-theme
+	capitaine-cursors
+	pamixer
+	awww
+	polkit_gnome
+	jdk 
+	tailscale
+	godot_4 
+	docker-compose 
+	openssl
+	opencode
+	appimage-run
+	gh
+  ];
+  
+  programs.git = {
+	enable = true;
+	settings = {
+	   user = {
+	     name = "dedaus";
+    	     email = "239140920+domovojdom40-jpg@users.noreply.github.com";
+	   };
+           credential.helper = "!gh auth git-credential";
+        };
+  };
+  
+  programs.noctalia = {
+	enable = true;
+	settings = builtins.fromTOML (builtins.readFile ./noctalia/settings.toml);
+  };
+
+  programs.zoxide = {
+  	enable = true;
+  	enableFishIntegration = true;
+  };
+  
+  programs.kitty = {
+	enable = true;
+
+	font = { 
+	  name = "JetBrainsMono Nerd Font";
+	  size = 11;
+        };
+	
+	settings = {
+    	  bold_font = "auto";
+    	  italic_font = "auto";
+   	  bold_italic_font = "auto";
+    	  disable_ligatures = "never";
+    	  font_size = 11.0;
+    	  background_opacity = "0.9";
+	  cursor_shape = "beam";
+    	  cursor_trail = 1;
+  	  window_margin_width = 4;
+  	  confirm_os_window_close = 0;
+  	  shell = "fish";
+  	  copy_on_select = "yes";
+  	  shell_integration = "enabled"; 
+          include = "themes/noctalia.conf";
+          extraConfig = ''
+             mouse_map left press ungrabbed mouse_selection normal
+             mouse_map left release ungrabbed mouse_click_url_or_select_toggle copy_to_clipboard
+             map ctrl+v paste_from_clipboard
+             map ctrl+m paste_from_clipboard
+          '';
+        };
+  };
+
+  programs.fish = {
+  	enable = true;
+	
+       	interactiveShellInit = ''
+       	  set -g fish_greeting ""
+          fastfetch
+        '';  
+       	
+	shellAliases = {
+       	  code = "codium";
+       	  ls = "lsd";
+       	  l = "lsd -l";
+       	  la = "lsd -a";
+       	  lla = "lsd -la";
+       	  lt = "lsd --tree";
+       	  cat = "bat";
+        };
+  };
+
+
+
+
+
+
+}
+
+
