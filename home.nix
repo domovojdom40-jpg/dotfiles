@@ -19,9 +19,7 @@
 	lsd
 	fd
 	wget
-	nano
-	nvme-cli
-	cbonsai 
+	nvme-cli 
 	cbonsai 
 	corefonts
 	vista-fonts
@@ -54,8 +52,9 @@
 	opencode
 	appimage-run
 	gh
+	bat
   ];
-  
+ 
   programs.git = {
 	enable = true;
 	settings = {
@@ -111,13 +110,13 @@
 
   programs.fish = {
   	enable = true;
-	
+  	
        	interactiveShellInit = ''
        	  set -g fish_greeting ""
           fastfetch
         '';  
        	
-	shellAliases = {
+  	shellAliases = {
        	  code = "codium";
        	  ls = "lsd";
        	  l = "lsd -l";
@@ -127,12 +126,79 @@
        	  cat = "bat";
         };
   };
+   
+  programs.bat = {
+    	enable = true;
+        config = {
+      	  theme = "TwoDark";
+          style = "numbers,changes";
+          squeeze-blank = true;
+          paging = "never"; 
+        };
+    };
 
+  programs.fzf = {
+  	enable = true;
+  	enableFishIntegration = true; #Включает горячие клавиши (Ctrl+T, Ctrl+R) для Fish
+  	defaultOptions = [
+     	  "--height 40%"        #Занимает 40% экрана снизу
+      	  "--layout=reverse"    #Список идет сверху вниз
+    	  "--border"            #Рисует рамку
+    ];	
+  }; 
+  
+  programs.firefox = {
+    enable = true;
+    languagePacks = [ "ru" "en-US" ];
+    
+    profiles.default = {
+      settings = {
+      	"browser.startup.page" = 3;
+        "browser.startup.homepage" = "https://google.com";
+        "toolkit.telemetry.enabled" = false;
+        "toolkit.telemetry.unified" = false;
+        "datareporting.healthreport.uploadEnabled" = false;
+        "app.shield.optoutstudies.enabled" = false;
+        "gfx.webrender.all" = true;
+        "media.ffmpeg.vaapi.enabled" = true;
+	"extensions.autoDisableScopes" = 0;
+        
+        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+        "browser.urlbar.suggest.quicksuggest.sponsored" = false;
+       
+        "extensions.pocket.enabled" = false;
+        
+        "app.normandy.enabled" = false;
+        "app.normandy.api_url" = "";
+         
+        #Отключить Геолакацию
+        #"geo.enabled" = false;
+        
+        "network.http.pipelining" = true;
+        "network.http.proxy.pipelining" = true;
+        "network.http.pipelining.maxrequests" = 8;
+      };
+      
+      extensions.packages = with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
+        ublock-origin
+        sponsorblock
+        darkreader
+      ];
 
-
-
-
-
+      search = {
+        default = "ddg";
+        engines = {
+          "Nix Packages" = {
+            urls = [{ template = "https://search.nixos.org/packages?query={searchTerms}"; }];
+            icon = "https://nixos.org/favicon.png";
+          };
+        };
+      };
+    };
+  };
+  
 }
+
+
 
 

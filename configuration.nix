@@ -42,6 +42,9 @@
   # ============================================================================
   hardware.graphics.enable = true;              #Включает поддержку графики(Mesa,OpenGL,Vulkan,VAAPI)
   services.xserver.videoDrivers = [ "nvidia" ]; #Указывает Xorg использовать проприетарный драйвер NVIDIA
+  fonts.packages = with pkgs; [                 #Включаеn поддержку шрифтов  
+    nerd-fonts.jetbrains-mono
+  ];
 
   hardware.nvidia = {
     modesetting.enable = true;                                   #Без этого Hyprland не запустится
@@ -158,19 +161,19 @@
   # ============================================================================
   # 11. ПРОГРАММЫ С НАСТРОЙКАМИ
   # ============================================================================
-  programs.firefox = {    #Firefox с русским языком
-    enable = true;
-    languagePacks = [ "ru" "en-US" ];
-    policies = {
-      RequestedLocales = [ "ru" ];
-    };
-  };
-
   programs.steam = {     
     enable = true;
     remotePlay.openFirewall = false;
     dedicatedServer.openFirewall = true;
   };
+  
+  programs.nano.nanorc = ''
+    set linenumbers
+    set numbercolor grey    
+    include "${pkgs.nano}/share/nano/*.nanorc"
+    include "${pkgs.nano}/share/nano/extra/*.nanorc"
+  '';
+  
 
   programs.gamemode.enable = true;  #Feral GameMode-при запуске игры(gamemoderun %command% в Steam)временно повышает CPU governor,отключает энергосбережение.Прибавка к ФПС
 
@@ -178,9 +181,7 @@
   # 12. ПАКЕТЫ
   # ============================================================================
   environment.systemPackages =
-    with pkgs; [   
-      bat 
-      fzf 
+    with pkgs; [     
       ripgrep  
       lazygit 
       git
@@ -190,8 +191,6 @@
       go
       inputs.happ-nix.packages.${pkgs.system}.default
       inputs.prismlauncher-cracked.packages.${pkgs.system}.default 
-      nerd-fonts.jetbrains-mono
-
     ];
 
   # ============================================================================
