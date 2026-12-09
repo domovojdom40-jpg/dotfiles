@@ -14,6 +14,7 @@
 
   home.packages = with pkgs; [
   	fastfetch
+	ripgrep
   	btop
 	cava
 	lsd
@@ -196,7 +197,18 @@
       };
     };
   };
-  
+    
+  programs.ripgrep = {
+    enable = true;
+    arguments = [
+      "--hidden"                 
+      "--glob=!.git/*" #Игнорировать папку .git
+      "--line-number"            
+      "--no-ignore"              
+      #"--binary"             
+    ];
+  };
+
 }
 
 

@@ -181,10 +181,8 @@
   # 12. ПАКЕТЫ
   # ============================================================================
   environment.systemPackages =
-    with pkgs; [     
-      ripgrep  
+    with pkgs; [      
       lazygit 
-      git
       vscodium 
       dunst 
       nodejs
